@@ -1,9 +1,12 @@
 
 
 import React, { Component } from 'react';
-import './App.css';
-import GetWeatherData from './api/GetWeatherData/'
-import WeatherDataContext from './contexts'
+import styles from './App.module.sass';
+import GetWeatherData from './api/GetWeatherData/';
+import {WeatherDataContext} from './contexts';
+import WeatherContainer from './components/WeatherContainer';
+import DaysQuantityContainer from './components/DaysQuantityContainer';
+
 
 class App extends Component {
   constructor(props) {
@@ -13,19 +16,40 @@ class App extends Component {
        data: {},
        isFetching: false,
        error: null,
+       daysQuantity: 1,
        // додати в стан кількість днів для завантаження погоди (1, 3, 7 і по замовчуванню поставити 1) 
        // які будуть перемикатись за чекбоксами або селектом
+       units: {
+        temperature: "celsius",
+        windSpeed: "ms"
+       },
     }
   }
 
   // додати метод перемикання кількості днів для формування рядка запиту при завантаженні даних(1, 3, 7 і по замовчуванню поставити 1)
   // використати бібліотеку query-string npm для динамічного формування рядка запиту(конспект сторінка 63)
+  setDaysQuantity = (quantity) => {
+    this.setState({daysQuantity: quantity});
+  }
+
+  setUnitsMeasurements = (value, name) => {
+
+    this.setState((prevState) => ({
+      units: {
+        ...prevState.units, 
+        [name]: value
+      }
+    }))
+
+  }
 
   loadWeatherData = () => {
-    this.setState({isFetching: true});
+    // скидаю error теж якщо дані не завантажились , то при перемиканні кількості днів 
+    // і новому завантаженні даних там всерівно помилка і далі не рендериться нічого
+    this.setState({isFetching: true, error: null});
 
     GetWeatherData()
-      .then(({results}) => this.setState({data: results}))
+      .then((results) => this.setState({data: results}))
       .catch(e => this.setState({error: e}))
       .finally(() => this.setState({isFetching: false}));
 
@@ -36,15 +60,22 @@ class App extends Component {
   }
 
   render() {
-    const {data, isFetching, error} = this.state;
+    const {data, isFetching, error, daysQuantity, units} = this.state;
     
     return (
       <>
-        {error && <div>!!!Error!!! {JSON.stringify(error.message)}</div>};
 
-        {isFetching && <div>Loading... Please wait...</div>};
+        <DaysQuantityContainer daysQuantity={this.state.daysQuantity} setDaysQuantity={this.setDaysQuantity}/>
 
-        {!error && !isFetching && <WeatherDataContext.Provider value={data}><WeatherContainer/></WeatherDataContext.Provider>}
+        {error && <div>!!!Error!!! {JSON.stringify(error.message)}</div>}  {/*зроби попап замість діва  який сам закривається*/}
+
+        {isFetching && <div>Loading... Please wait...</div>}
+
+        {!error && !isFetching && 
+          <WeatherDataContext.Provider value={{data, daysQuantity, units, setUnitsMeasurements: this.setUnitsMeasurements}}>
+            <WeatherContainer/>
+          </WeatherDataContext.Provider>
+        }
         
       </>
     );

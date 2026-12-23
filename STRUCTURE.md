@@ -1,6 +1,7 @@
 -index.js
     - App.js (createContext)
-        - WeatherContainer (flex-wrap)
+        - DaysQuantitySelect
+        - WeatherContainer (flex-wrap?)
             - UnitsContainer
                 - wind select (ms - M/s, Km/h)
                 - temperature select (fahrenheit - °F, celsius - °C)
