@@ -1,4 +1,5 @@
 import { FaWind, FaTemperatureHigh, FaTemperatureLow} from "react-icons/fa6";
+import styles from './CurrentWeatherContainer.module.sass';
 import CONSTANTS from '../../constants';
 import convertTemperature from "./convertTemperature";
 import convertWindSpeed from "./convertWindSpeed";
@@ -32,7 +33,7 @@ function CurrentWeatherContainer({data, units}) {
 
 
    return (
-        <section>
+        <div className={styles.currentWeatherContainer}>
             <h3>Current Weather</h3>
             
             <div>
@@ -45,7 +46,7 @@ function CurrentWeatherContainer({data, units}) {
                     {convertedTempValue !== null ? convertedTempValue.toFixed(1) : "-"} {TEMPERATURE[temperature]}
                 </span>
             </div>
-        </section>
+        </div>
     )
     
 }

@@ -1,5 +1,6 @@
 import {Component} from 'react';
-import CONSTANTS from '../../constants'
+import styles from './UnitsContainer.module.sass';
+import CONSTANTS from '../../constants';
 
 class UnitsContainer extends Component {
 
@@ -14,25 +15,23 @@ class UnitsContainer extends Component {
         const {TEMPERATURE: {celsius, fahrenheit}, WIND_SPEED: {ms,kmh}} = CONSTANTS.UNITS;
 
         return (
-            <fieldset>
-                <legend>Select units of measurement:</legend>
-
-                <label>
-                    Temperature:
-                    <select name="temperature" value={temperature} onChange={this.handleSelectChange}>
+            <div className={styles.unitsContainer}>
+                <label className={styles.unitLabel}>
+                    <h4>Temperature unit:</h4>
+                    <select className={styles.unitSelect} name="temperature" value={temperature} onChange={this.handleSelectChange}>
                         <option value="celsius" >{celsius}</option>
                         <option value="fahrenheit">{fahrenheit}</option>
                     </select>
                 </label>
 
-                <label>
-                    Wind speed:
-                    <select name="windSpeed" value={windSpeed} onChange={this.handleSelectChange}>
+                <label className={styles.unitLabel}>
+                    <h4>Wind speed unit:</h4>
+                    <select className={styles.unitSelect} name="windSpeed" value={windSpeed} onChange={this.handleSelectChange}>
                         <option value="ms">{ms}</option>
                         <option value="kmh">{kmh}</option>
                     </select>
                 </label>
-            </fieldset>
+            </div>
         )
     }
 

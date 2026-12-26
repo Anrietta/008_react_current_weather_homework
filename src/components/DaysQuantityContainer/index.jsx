@@ -1,4 +1,5 @@
-import {Component} from 'react'
+import {Component} from 'react';
+import styles from './DaysQuantityContainer.module.sass';
 import CONSTANTS from '../../constants';
 
 class DaysQuantityContainer extends Component {
@@ -11,26 +12,22 @@ class DaysQuantityContainer extends Component {
         const {daysQuantity} = this.props;
 
         return (
-            <>
-                        <fieldset>
-                <legend>Select the number of days to display:</legend>
+                <fieldset className={styles.daysQuantityContainer}>
+                    <legend className={styles.daysQuantityHeader}>Select the number of days to display:</legend>
 
-                {CONSTANTS.DAYSQUANTITY.map(({id, value, label}) => (
-                    <label key={id}>
-                        <input
-                            type="radio"
-                            name="daysQuantity"
-                            value={value}
-                            checked = {value === daysQuantity}
-                            onChange = {this.handleInputChange}
-                        />
-                        <span>{label}</span>
-                    </label>
-                ))}
-            </fieldset>
-            </>
-
-
+                    {CONSTANTS.DAYSQUANTITY.map(({id, value, label}) => (
+                        <label key={id} className={styles.daysQuantityOption}>
+                            <input
+                                type="radio"
+                                name="daysQuantity"
+                                value={value}
+                                checked = {value === daysQuantity}
+                                onChange = {this.handleInputChange}
+                            />
+                            <span>{label}</span>
+                        </label>
+                    ))}
+                </fieldset>
     )}
 }
 
